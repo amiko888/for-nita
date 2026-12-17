@@ -14,22 +14,18 @@ export default function Home() {
     setSending(true);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/amikodavlasheridze188@gmail.com", {
+      const response = await fetch("/api/message", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Accept": "application/json",
         },
         body: JSON.stringify({
           message,
-          additional_thoughts: extra || "(No additional message)",
-          _subject: "A new message from Nita's page",
-          _template: "table",
+          extra,
         }),
       });
 
-      const result = await response.json();
-      if (!response.ok || result.success !== "true") {
+      if (!response.ok) {
         throw new Error("Unable to send message");
       }
       setStatus("success");

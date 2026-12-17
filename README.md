@@ -1,39 +1,37 @@
 # A little note for Nita
 
 A responsive Next.js site with a soft editorial design and a message form.
-Messages are sent to your inbox through FormSubmit, so there is no Resend account,
-API key, `.env.local`, or custom API route to configure.
+Messages are sent through a Next.js API route using Resend.
 
-## 1. Add your two photos
+## 1. Add your photos
 
-Put your own photos in:
+Put photos in:
 
 - `public/photos/nita-1.jpg`
-- `public/photos/nita-2.jpg`
 
 Only use photos that Nita would be comfortable seeing on a private page.
 
-## 2. Email delivery (FormSubmit)
+## 2. Email delivery (Resend)
 
-The form is configured to send messages to `amikodavlasheridze188@gmail.com`.
+1. Create a free account at https://resend.com.
+2. Create an API key.
+3. Copy `.env.example` to `.env.local` and fill in:
 
-On the first submission, FormSubmit will send an activation/confirmation email
-to that inbox. Open it and confirm the address. After confirmation, form
-submissions can be delivered there.
+```
+RESEND_API_KEY=re_your_key
+CONTACT_EMAIL=amikodavlasheridze188@gmail.com
+```
 
-FormSubmit is a third-party service. The recipient address is visible in the
-frontend source, so this is a simple setup rather than a private server-side
-integration. If spam becomes a problem, switch to a server-side email provider.
+Until you verify your own domain, Resend only delivers to the email you signed up with, and you should keep the default test sender (`beth.t@example.com`). After you verify a domain, set `RESEND_FROM_EMAIL` to an address on that domain.
 
 ## 3. Deploy to Vercel
 
 1. Upload this project to a GitHub repository.
 2. Import the repository at https://vercel.com/new.
-3. Vercel detects Next.js automatically and deploys it.
-4. Add no environment variables; none are required for this FormSubmit setup.
+3. In Vercel project settings, add the same environment variables as `.env.local`.
+4. Deploy, send a test message, and confirm it arrives.
 
-You do not need to run the project locally. You can deploy directly from GitHub.
-If you do want to preview it on your computer, install Node.js and run:
+Preview locally:
 
 ```bash
 npm install
@@ -42,9 +40,8 @@ npm run dev
 
 ## Before sharing the link
 
-- Add the two photos.
-- Deploy to Vercel.
-- Send a test message yourself and confirm the FormSubmit activation email.
-- Share the site privately. Anyone with the URL can view it; the page is not
-  password-protected.
+- Add the photo.
+- Add Resend env vars on Vercel.
+- Send a test message yourself.
+- Share the site privately. Anyone with the URL can view it; the page is not password-protected.
 - The visitor can leave the page without replying. Respect her answer and space.
