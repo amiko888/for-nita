@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   }
 
   const resend = new Resend(apiKey);
-  const from = process.env.RESEND_FROM_EMAIL ?? "Nita <beth.t@example.com>";
+  const from = process.env.RESEND_FROM_EMAIL ?? "Nita <onboarding@resend.dev>";
 
   const { error } = await resend.emails.send({
     from,
@@ -39,6 +39,7 @@ export async function POST(request: Request) {
   });
 
   if (error) {
+    console.error("Resend email send failed:", error.name, error.message);
     return NextResponse.json({ error: "Unable to send message." }, { status: 502 });
   }
 
